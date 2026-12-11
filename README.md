@@ -1,31 +1,57 @@
 # Supplier Risk Scorecard
 
-Scores 150 suppliers across 12 countries. Japan/Germany 95% on-time delivery; India/Vietnam 80-85%. Consolidates supplier risk into single scorecard enabling procurement optimization and diversification decisions.
+A supply chain is only as strong as its weakest supplier. This scorecard rates every supplier on delivery, quality and cost risk, so a procurement team knows where to diversify and who to watch.
 
-## Business Question
-Which suppliers pose operational risk and where should we diversify sourcing?
+**Live case study:** https://jayd409.github.io/projects/supplier-risk-scorecard/
 
-## Key Findings
-- 150 suppliers across 12 countries analyzed on delivery, defect, responsiveness metrics
-- On-time delivery variance: Japan 95%, Germany 95%, China 87%, India 82%, Vietnam 80%
-- Defect rate variance: Japan 0.5%, Germany 0.8%, India 2.1%, Vietnam 2.8%—quality tier effect
-- Risk concentration: top 5 suppliers = 45% spend; diversification with India/Vietnam suppliers adds 18% spend
+## Business question
+Which suppliers pose the most operational risk, and where should sourcing be diversified?
 
-## How to Run
+## Approach
+- Scores each supplier on delivery, quality, financial health, concentration, lead time and incidents.
+- Combines them into a weighted 0-100 risk score and Low / Medium / High tiers.
+- Uses SQL to summarise risk and spend by tier, category and country.
+
+## Key results
+- 150 suppliers and $219.0M annual spend; 29 are High risk.
+- Raw Materials (60.56) and Textiles (60.53) have the highest average risk; Automotive the lowest (33.90).
+- Highest-risk supplier: Guangzhou Materials #143 (risk score 87.6).
+
+## Data
+Supplier names are fictional (city plus category). Simulated with a fixed random seed, so every run produces identical results.
+
+## How to run
+Requires Python 3.9 or newer.
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-python3 main.py
+git clone https://github.com/jayd409/supplier-risk-scorecard.git
+cd supplier-risk-scorecard
+pip install -r requirements.txt
+python main.py
 ```
-Open `outputs/supplier_dashboard.html` in your browser.
 
-## Project Structure
-- **src/supplier_data.py** - Supplier performance dataset
-- **src/scorer.py** - Risk scoring algorithm
-- **src/supplier_analysis.py** - Cohort and concentration analysis
-- **src/supplier_charts.py** - Risk heatmap, tier distribution
+Then open `outputs/supplier_dashboard.html` in a browser.
 
-## Tech Stack
-Python, Pandas, NumPy, Matplotlib, Seaborn, SQLite
+## Outputs
+- `outputs/supplier_dashboard.html`
+- `outputs/data.db` (SQLite database)
+
+## Project structure
+```
+.gitignore
+main.py
+requirements.txt
+src/analysis.py
+src/database.py
+src/scorer.py
+src/supplier_analysis.py
+src/supplier_charts.py
+src/supplier_data.py
+src/utils.py
+```
+
+## Tech stack
+Python, pandas, NumPy, SQLite, Matplotlib, Seaborn
 
 ## Author
-Jay Desai · [jayd409@gmail.com](mailto:jayd409@gmail.com) · [Portfolio](https://jayd409.github.io)
+Jay Desai · [desai.p.jay@gmail.com](mailto:desai.p.jay@gmail.com) · [Portfolio](https://jayd409.github.io) · [GitHub](https://github.com/jayd409)

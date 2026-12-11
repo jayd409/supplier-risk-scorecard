@@ -8,15 +8,15 @@ def generate_suppliers(n=150):
 
     # Real supplier company naming patterns by country
     supplier_names = {
-        'China': ['Shenzhen Tech Mfg', 'Shanghai Electronics', 'Guangzhou Parts', 'Chengdu Components',
+        'China': ['Shenzhen Manufacturing', 'Shanghai Electronics', 'Guangzhou Parts', 'Chengdu Components',
                   'Beijing Industrial', 'Ningbo Manufacturing', 'Suzhou Precision', 'Foshan Metal'],
-        'India': ['Tata Suppliers', 'Mumbai Industrial', 'Bangalore Parts', 'Chennai Manufacturing',
+        'India': ['Jamshedpur Industrial', 'Mumbai Industrial', 'Bangalore Parts', 'Chennai Manufacturing',
                   'Gurgaon Components', 'Hyderabad Electronics', 'Pune Precision', 'Delhi Industrial'],
         'Vietnam': ['Hanoi Industrial', 'HCMC Textiles', 'Hai Phong Manufacturing', 'Da Nang Components',
-                    'Vinh Textile Mills', 'Thai Nguyen Steel', 'Quang Ninh Industrial', 'Ben Tre Manufacturing'],
-        'Germany': ['Siemens Supplier', 'Munich Precision', 'Stuttgart Engineering', 'Hamburg Metals',
+                    'Vinh Industrial', 'Thai Nguyen Steel', 'Quang Ninh Industrial', 'Ben Tre Manufacturing'],
+        'Germany': ['Erlangen Industrial', 'Munich Precision', 'Stuttgart Engineering', 'Hamburg Metals',
                     'Berlin Industrial', 'Cologne Chemicals', 'Frankfurt Components', 'Nuremberg Parts'],
-        'Japan': ['Tokyo Manufacturing', 'Osaka Precision', 'Yokohama Industrial', 'Kobe Steel Works',
+        'Japan': ['Tokyo Manufacturing', 'Osaka Precision', 'Yokohama Industrial', 'Kobe Industrial',
                   'Nagoya Components', 'Kyoto Electronics', 'Fukuoka Parts', 'Sapporo Manufacturing'],
         'USA': ['Detroit Automotive', 'Texas Chemicals', 'California Tech', 'New York Industrial',
                 'Ohio Manufacturing', 'Florida Components', 'Pennsylvania Steel', 'Illinois Parts'],
@@ -41,8 +41,10 @@ def generate_suppliers(n=150):
         'Chemicals': ['Germany', 'USA', 'Belgium', 'China', 'India'],
     }
 
+    CATEGORY_WORD = {'Electronics': 'Electronics', 'Textiles': 'Textiles', 'Automotive': 'Auto Parts',
+                     'Raw Materials': 'Materials', 'Chemicals': 'Chemicals'}
+
     suppliers = []
-    rng = np.random.default_rng(42)
 
     for i in range(n):
         supplier_id = f'SUP{i+1:03d}'
@@ -51,9 +53,10 @@ def generate_suppliers(n=150):
         category = np.random.choice(list(categories.keys()))
         country = np.random.choice(categories[category])
 
-        # Get a realistic company name
+        # Fictional supplier name: a city in the supplier's country + its category
         if country in supplier_names:
-            name = f"{np.random.choice(supplier_names[country])} #{i+1}"
+            city = np.random.choice(supplier_names[country]).rsplit(' ', 1)[0]
+            name = f"{city} {CATEGORY_WORD[category]} #{i+1}"
         else:
             name = f"{country} Supplier {i+1}"
 
