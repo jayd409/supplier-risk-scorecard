@@ -32,7 +32,10 @@ def risk_by_category_box(df):
     fig, ax = plt.subplots(figsize=(10, 5))
     categories = df['category'].unique()
     box_data = [df[df['category'] == cat]['risk_score'].values for cat in categories]
-    bp = ax.boxplot(box_data, labels=categories, patch_artist=True)
+    _lbls = categories
+    bp = ax.boxplot(box_data, patch_artist=True)
+    ax.set_xticks(range(1, len(_lbls) + 1))
+    ax.set_xticklabels(_lbls)
     for patch in bp['boxes']:
         patch.set_facecolor('lightblue')
     ax.set_title('Risk Score Distribution by Category', fontsize=12, fontweight='bold')
